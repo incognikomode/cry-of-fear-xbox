@@ -1,0 +1,7 @@
+# fetched or generated, never committed: the game code, the engine, other libraries and everything made from them or from your game files
+/work/
+/src/
+/third_party/
+/port/units.json
+/port/gl11/procs.h
+__pycache__/

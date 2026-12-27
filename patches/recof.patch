@@ -1,0 +1,289 @@
+--- a/src/cl_dll/CgWater_guess.cpp
++++ b/src/cl_dll/CgWater_guess.cpp
+@@ -83,0 +84 @@
++	gEngfuncs.Cvar_SetValue( "cg_water", 0 );	// this port has no Cg: the ordinary water is drawn
+--- a/src/cl_dll/Computer_guess.cpp
++++ b/src/cl_dll/Computer_guess.cpp
+@@ -264,0 +265,10 @@
++		// port: the first field is chosen from the start, a controller has no other way to begin typing
++		if ( !m_pUser_guess->hasFocus() && !m_pPassword_guess->hasFocus() )
++			m_pUser_guess->requestFocus();
++
++		if ( GetAsyncKeyState( VK_ESCAPE ) & 0x8000 )
++		{
++			ActionSignal( 2 );
++			return;
++		}
++
+--- a/src/cl_dll/entity.cpp
++++ b/src/cl_dll/entity.cpp
+@@ -1324,2 +1324,2 @@
+-				pTemp->entity.origin[0] += pTemp->entity.baseline.origin[0] * frametime + 8 * sin( client_time * 20 + (int)pTemp );
+-				pTemp->entity.origin[1] += pTemp->entity.baseline.origin[1] * frametime + 4 * sin( client_time * 30 + (int)pTemp );
++				pTemp->entity.origin[0] += pTemp->entity.baseline.origin[0] * frametime + 8 * sin( client_time * 20 + (int)(INT_PTR)pTemp );
++				pTemp->entity.origin[1] += pTemp->entity.baseline.origin[1] * frametime + 4 * sin( client_time * 30 + (int)(INT_PTR)pTemp );
+--- a/src/cl_dll/ev_hldm.cpp
++++ b/src/cl_dll/ev_hldm.cpp
+@@ -2241 +2241 @@
+-extern int iWheelchair_guess;
++extern INT_PTR iWheelchair_guess;
+--- a/src/cl_dll/glmanager.cpp
++++ b/src/cl_dll/glmanager.cpp
+@@ -210 +210 @@
+-			Paranoia_hacks = 0;
++			Paranoia_hacks = 1;	// this port: the engine's renderer keeps the depth range 0.8 to 1 free itself (gl_rmain.c)
+--- a/src/cl_dll/gl_postprocess.cpp
++++ b/src/cl_dll/gl_postprocess.cpp
+@@ -28 +28 @@
+-extern int iBoat_guess;
++extern INT_PTR iBoat_guess;
+--- a/src/cl_dll/gl_renderer.cpp
++++ b/src/cl_dll/gl_renderer.cpp
+@@ -399 +399 @@
+-		( (unsigned __int64)(DWORD)surf->texinfo->texture << 8 ) | ( surf->lightmaptexturenum & 0xFF );
++		( (unsigned __int64)(DWORD)(DWORD_PTR)surf->texinfo->texture << 8 ) | ( surf->lightmaptexturenum & 0xFF );
+--- a/src/cl_dll/gl_studiomodel.cpp
++++ b/src/cl_dll/gl_studiomodel.cpp
+@@ -43 +43 @@
+-extern int iBoat_guess;
++extern INT_PTR iBoat_guess;
+--- a/src/cl_dll/hud.cpp
++++ b/src/cl_dll/hud.cpp
+@@ -146,2 +146,2 @@
+-extern int iBoat_guess;
+-extern int iWheelchair_guess;
++extern INT_PTR iBoat_guess;
++extern INT_PTR iWheelchair_guess;
+--- a/src/cl_dll/HUDControl_guess.cpp
++++ b/src/cl_dll/HUDControl_guess.cpp
+@@ -29 +29 @@
+-extern int		iWheelchair_guess;
++extern INT_PTR		iWheelchair_guess;
+--- a/src/cl_dll/hud_msg.cpp
++++ b/src/cl_dll/hud_msg.cpp
+@@ -55,2 +55,2 @@
+-int iWheelchair_guess;				// Wheelchair message, the entity (0 when off)
+-int iBoat_guess;					// Boat message, the entity (0 when off)
++INT_PTR iWheelchair_guess;				// Wheelchair message, the entity (0 when off)
++INT_PTR iBoat_guess;					// Boat message, the entity (0 when off)
+@@ -954 +954 @@
+-		iBoat_guess = (int)gEngfuncs.GetEntityByIndex( iEntity );
++		iBoat_guess = (INT_PTR)gEngfuncs.GetEntityByIndex( iEntity );
+@@ -1218 +1218 @@
+-	iWheelchair_guess = ( iEntity <= 0 ) ? 0 : (int)gEngfuncs.GetEntityByIndex( iEntity );
++	iWheelchair_guess = ( iEntity <= 0 ) ? 0 : (INT_PTR)gEngfuncs.GetEntityByIndex( iEntity );
+--- a/src/cl_dll/hud_redraw.cpp
++++ b/src/cl_dll/hud_redraw.cpp
+@@ -77,2 +77,2 @@
+-extern int iBoat_guess;
+-extern int iWheelchair_guess;
++extern INT_PTR iBoat_guess;
++extern INT_PTR iWheelchair_guess;
+--- a/src/cl_dll/input.cpp
++++ b/src/cl_dll/input.cpp
+@@ -103,2 +103,2 @@
+-extern int iWheelchair_guess;
+-extern int iBoat_guess;
++extern INT_PTR iWheelchair_guess;
++extern INT_PTR iBoat_guess;
+--- a/src/cl_dll/inputw32.cpp
++++ b/src/cl_dll/inputw32.cpp
+@@ -55 +55 @@
+-extern int iWheelchair_guess;
++extern INT_PTR iWheelchair_guess;
+--- a/src/cl_dll/rc_bones.cpp
++++ b/src/cl_dll/rc_bones.cpp
+@@ -220,2 +219,0 @@
+-		unsigned short cw = s_usCw;
+-		__asm fldcw cw
+@@ -462 +459,0 @@
+-		__asm fnstcw s_usCw
+--- a/src/cl_dll/RECBInventory_guess.cpp
++++ b/src/cl_dll/RECBInventory_guess.cpp
+@@ -16 +16 @@
+-extern int iWheelchair_guess;
++extern INT_PTR iWheelchair_guess;
+--- a/src/cl_dll/StudioModelRenderer.cpp
++++ b/src/cl_dll/StudioModelRenderer.cpp
+@@ -1138,2 +1138,2 @@
+-extern int iBoat_guess;
+-extern int iWheelchair_guess;
++extern INT_PTR iBoat_guess;
++extern INT_PTR iWheelchair_guess;
+@@ -2276,2 +2276,2 @@
+-extern int iWheelchair_guess;
+-extern int iBoat_guess;
++extern INT_PTR iWheelchair_guess;
++extern INT_PTR iBoat_guess;
+--- a/src/cl_dll/view.cpp
++++ b/src/cl_dll/view.cpp
+@@ -555,2 +555,2 @@
+-extern int iWheelchair_guess;			// the wheelchair entity (0 when off)
+-extern int iBoat_guess;					// the boat entity (0 when off)
++extern INT_PTR iWheelchair_guess;			// the wheelchair entity (0 when off)
++extern INT_PTR iBoat_guess;					// the boat entity (0 when off)
+@@ -2775,2 +2775,2 @@
+-extern int iBoat_guess;
+-extern int iWheelchair_guess;
++extern INT_PTR iBoat_guess;
++extern INT_PTR iWheelchair_guess;
+--- a/src/common/com_model.h
++++ b/src/common/com_model.h
+@@ -157 +157 @@
+-    float       mipadjust;      // ?? mipmap limits for very small surfaces
++    void        *faceinfo;      // Xash3D engine: landscape info, was mipadjust. A pointer, so 8 bytes on 64-bit
+@@ -235,2 +235,3 @@
+-    short       dx;             // Offsets into surface texture (in texture coordinates, so we don't need floats)
+-    short       dy;
++    float       dx;             // Xash3D engine layout
++    float       dy;
++    float       scale;          // Pixel scale
+@@ -238,2 +239 @@
+-    byte        scale;          // Pixel scale
+-    byte        flags;          // Decal flags
++    short       flags;          // Decal flags
+--- a/src/common/mathlib.h
++++ b/src/common/mathlib.h
+@@ -80 +80 @@
+-#ifdef _WIN32
++#if defined( _WIN32 ) && !defined( _WIN64 )
+@@ -110 +110 @@
+-#define quick_ftol(f) ftol(f)
++#define quick_ftol(f) ((int)(f))
+--- a/src/dlls/cbase.h
++++ b/src/dlls/cbase.h
+@@ -421 +421 @@
+-		if (pFunction && !NAME_FOR_FUNCTION((unsigned long)(pFunction)) )
++		if (pFunction && !NAME_FOR_FUNCTION((void *)(pFunction)) )
+--- a/src/dlls/nodes.cpp
++++ b/src/dlls/nodes.cpp
+@@ -2313,0 +2314,9 @@
++// 64-bit: the .nod files that come with the game hold CGraph and CLink with 4-byte pointers
++struct CGraph32
++{
++	BOOL f[3]; int pNodes, pLinkPool, pRouteInfo, cNodes, cLinks, nRouteInfo, di;
++	char body[offsetof( CGraph, m_pHashLinks ) - offsetof( CGraph, m_RangeStart )];	// m_RangeStart to m_HashPrimes, no pointers in it
++	int pHashLinks, nHashLinks, iLastActiveIdleSearch, iLastCoverSearch;
++};
++struct CLink32 { int iSrcNode, iDestNode, pLinkEnt; char szModel[4]; int afLinkInfo; float flWeight; };
++
+@@ -2349 +2358 @@
+-		if ( iVersion != GRAPH_VERSION )
++		if ( iVersion != GRAPH_VERSION && iVersion != GRAPH_VERSION_RETAIL )
+@@ -2358,0 +2368,13 @@
++		if ( iVersion == GRAPH_VERSION_RETAIL )
++		{
++			length -= sizeof(CGraph32);
++			if (length < 0) goto ShortFile;
++			CGraph32 *g = (CGraph32 *)pMemFile;
++			m_fGraphPresent = g->f[0]; m_fGraphPointersSet = g->f[1]; m_fRoutingComplete = g->f[2];
++			m_cNodes = g->cNodes; m_cLinks = g->cLinks; m_nRouteInfo = g->nRouteInfo; m_nHashLinks = g->nHashLinks;
++			memcpy( (void *)m_RangeStart, g->body, sizeof( g->body ) );
++			m_iLastActiveIdleSearch = g->iLastActiveIdleSearch; m_iLastCoverSearch = g->iLastCoverSearch;
++			pMemFile += sizeof(CGraph32);
++		}
++		else
++		{
+@@ -2362,0 +2385 @@
++		}
+@@ -2402,0 +2426,12 @@
++		if ( iVersion == GRAPH_VERSION_RETAIL )
++		{
++			length -= sizeof(CLink32)*m_cLinks;
++			if (length < 0) goto ShortFile;
++			for ( int l = 0; l < m_cLinks; l++, pMemFile += sizeof(CLink32) )
++			{
++				CLink32 *k = (CLink32 *)pMemFile; CLink &o = m_pLinkPool[l];
++				o.m_iSrcNode = k->iSrcNode; o.m_iDestNode = k->iDestNode; o.m_pLinkEnt = NULL; memcpy( o.m_szLinkEntModelname, k->szModel, 4 ); o.m_afLinkInfo = k->afLinkInfo; o.m_flWeight = k->flWeight;
++			}
++		}
++		else
++		{
+@@ -2406,0 +2442 @@
++		}
+--- a/src/dlls/nodes.h
++++ b/src/dlls/nodes.h
+@@ -107 +107,2 @@
+-#define	GRAPH_VERSION	(int)16// !!!increment this whever graph/node/link classes change, to obsolesce older disk files.
++#define	GRAPH_VERSION_RETAIL	16	// the files that come with the game, saved with 32-bit pointers
++#define	GRAPH_VERSION	(int)160// !!!increment this whever graph/node/link classes change, to obsolesce older disk files.
+--- a/src/dlls/saverestore.h
++++ b/src/dlls/saverestore.h
+@@ -63 +63 @@
+-	void	WriteFunction( const char *pname, const int *value, int count );		// Save a function pointer
++	void	WriteFunction( const char *pname, void *const *value, int count );		// Save a function pointer
+@@ -65 +65 @@
+-	void	WriteFunction( const char* cname, const char *pname, const int *value, int count );
++	void	WriteFunction( const char* cname, const char *pname, void *const *value, int count );
+--- a/src/dlls/util.cpp
++++ b/src/dlls/util.cpp
+@@ -2780,0 +2781,11 @@
++// 64-bit: the size of a field in memory. gSizes is its size in a save file, where a link to an entity is an index
++static int MemSize( int type )
++{
++	switch ( type )
++	{
++	case FIELD_CLASSPTR: case FIELD_EVARS: case FIELD_EDICT: case FIELD_POINTER: case FIELD_FUNCTION: return sizeof( void * );
++	case FIELD_EHANDLE: return sizeof( EHANDLE );
++	}
++	return gSizes[type];
++}
++
+@@ -3082 +3093 @@
+-void CSave :: WriteFunction( const char* cname, const char *pname, const int *data, int count )
++void CSave :: WriteFunction( const char* cname, const char *pname, void *const *data, int count )
+@@ -3203 +3214 @@
+-		if ( DataEmpty( (const char *)pOutputData, pFields[i].fieldSize * gSizes[pFields[i].fieldType] ) )
++		if ( DataEmpty( (const char *)pOutputData, pFields[i].fieldSize * MemSize( pFields[i].fieldType ) ) )
+@@ -3218 +3229 @@
+-		if ( DataEmpty( (const char *)pOutputData, pTest->fieldSize * gSizes[pTest->fieldType] ) )
++		if ( DataEmpty( (const char *)pOutputData, pTest->fieldSize * MemSize( pTest->fieldType ) ) )
+@@ -3286 +3297,2 @@
+-			WriteInt( pTest->fieldName, (int *)(char *)pOutputData, pTest->fieldSize );
++			for ( j = 0; j < pTest->fieldSize && j < MAX_ENTITYARRAY; j++ ) entityArray[j] = 0;	// 64-bit: never restored
++			WriteInt( pTest->fieldName, entityArray, min( (int)pTest->fieldSize, MAX_ENTITYARRAY ) );
+@@ -3290 +3302 @@
+-			WriteFunction( cname, pTest->fieldName, (int *)(char *)pOutputData, pTest->fieldSize );
++			WriteFunction( cname, pTest->fieldName, (void **)pOutputData, pTest->fieldSize );
+@@ -3394 +3406 @@
+-					void *pOutputData = ((char *)pBaseData + pTest->fieldOffset + (j*gSizes[pTest->fieldType]) );
++					void *pOutputData = ((char *)pBaseData + pTest->fieldOffset + (j*MemSize( pTest->fieldType )) );
+@@ -3464,2 +3476 @@
+-						// Input and Output sizes are different!
+-						pOutputData = (char *)pOutputData + j*(sizeof(EHANDLE) - gSizes[pTest->fieldType]);
++						// Input and output sizes are different, see MemSize
+@@ -3507 +3518 @@
+-						*((int *)pOutputData) = *( int *)pInputData;
++						*((void **)pOutputData) = NULL;	// 64-bit: an address from an earlier run means nothing
+@@ -3511 +3522 @@
+-							*((int *)pOutputData) = 0;
++							*((void **)pOutputData) = 0;
+@@ -3513 +3524 @@
+-							*((int *)pOutputData) = FUNCTION_FROM_NAME( (char *)pInputData );
++							*((void **)pOutputData) = FUNCTION_FROM_NAME( (char *)pInputData );
+@@ -3570 +3581 @@
+-			memset( ((char *)pBaseData + pFields[i].fieldOffset), 0, pFields[i].fieldSize * gSizes[pFields[i].fieldType] );
++			memset( ((char *)pBaseData + pFields[i].fieldOffset), 0, pFields[i].fieldSize * MemSize( pFields[i].fieldType ) );
+--- a/src/dlls/util.h
++++ b/src/dlls/util.h
+@@ -34 +34,3 @@
+-#define MAKE_STRING(str)	((int)str - (int)STRING(0))
++// 64-bit: a string further than 2 GB from the engine's base is copied into the engine's own string pool
++extern "C++" int MakeString64( const char *str );
++#define MAKE_STRING(str)	MakeString64( str )
+--- a/src/engine/cdll_int.h
++++ b/src/engine/cdll_int.h
+@@ -103,0 +104 @@
++	unsigned __int64 m_nSteamID;	// Xash3D engine: it fills this in too
+--- a/src/engine/eiface.h
++++ b/src/engine/eiface.h
+@@ -184,2 +184,2 @@
+-	unsigned long (*pfnFunctionFromName)	( const char *pName );
+-	const char *(*pfnNameForFunction)		( unsigned long function );
++	void *(*pfnFunctionFromName)	( const char *pName );
++	const char *(*pfnNameForFunction)		( void *function );
+--- a/src/engine/studio.h
++++ b/src/engine/studio.h
+@@ -157 +157 @@
+-	cache_user_t		cache;		// cache index pointer
++	int					cache;		// was a cache pointer. This is a file format, so 4 bytes on 64-bit too

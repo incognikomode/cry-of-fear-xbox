@@ -1,0 +1,96 @@
+--- a/3rdparty/mainui/menus/Main.cpp
++++ b/3rdparty/mainui/menus/Main.cpp
+@@ -169,3 +169 @@
+-	if( EngFuncs::GetCvarFloat( "host_allow_changegame" ))
+-		bCustomGame = true;
+-	else bCustomGame = false;
++	bCustomGame = true;	// port: this item leads to the title screen
+@@ -197 +195 @@
+-	newGame.onReleased = UI_NewGame_Menu;
++	newGame.onReleased.SetCommand( false, "beginspgame\n" );	// port: Cry of Fear asks for the difficulty in a room of its own
+@@ -224,2 +222 @@
+-	customGame.SetNameAndStatus( L( "GameUI_ChangeGame" ), L( "StringsList_530" ) );
+-	customGame.SetPicture( PC_CUSTOM_GAME );
++	customGame.SetNameAndStatus( "Main menu", "Leave this game and go to the title screen." );
+@@ -227 +224 @@
+-	customGame.onReleased = UI_CustomGame_Menu;
++	customGame.onReleased.SetCommand( false, "to3dmenu\n" );
+@@ -257 +254 @@
+-	bShowHazardCourse = bTrainMap;
++	bShowHazardCourse = false;
+@@ -290 +286,0 @@
+-	AddItem( console );
+@@ -308 +303,0 @@
+-	AddItem( multiPlayer );
+@@ -313 +307,0 @@
+-	AddItem( previews );
+@@ -315 +308,0 @@
+-	AddItem( minimizeBtn );
+@@ -350,2 +342,0 @@
+-	multiPlayer.SetCoord( hoffset, yoffset );
+-	yoffset -= ygap;
+--- a/common/entity_state.h
++++ b/common/entity_state.h
+@@ -174,0 +175 @@
++	int		isdonator;	// Cry of Fear
+--- a/common/q_client.h
++++ b/common/q_client.h
+@@ -50,3 +50,4 @@
+-	// unused HL impact stuff, left for modders
+-	// TODO: document how to use them in delta encoding
+-	int32_t   reserved[4];
++	// Cry of Fear sends the HL impact fields and one more
++	int32_t   impact_index;
++	vec3_t    impact_position;
++	int32_t   is_donator;
+@@ -55 +56 @@
+-STATIC_CHECK_SIZEOF( usercmd_t, 52, 52 );
++STATIC_CHECK_SIZEOF( usercmd_t, 56, 56 );
+--- a/common/weaponinfo.h
++++ b/common/weaponinfo.h
+@@ -26,0 +27 @@
++	float		m_flNextTertiaryAttack;	// Cry of Fear
+--- a/engine/common/net_encode.c
++++ b/engine/common/net_encode.c
+@@ -70,4 +70,5 @@
+-{ UCMD_DEF_( impact_index, reserved[0] )       },
+-{ UCMD_DEF_( impact_position[0], reserved[1] ) },
+-{ UCMD_DEF_( impact_position[1], reserved[2] ) },
+-{ UCMD_DEF_( impact_position[2], reserved[3] ) },
++{ UCMD_DEF( impact_index )	},
++{ UCMD_DEF( impact_position[0] )	},
++{ UCMD_DEF( impact_position[1] )	},
++{ UCMD_DEF( impact_position[2] )	},
++{ UCMD_DEF( is_donator )	},
+@@ -138,0 +140 @@
++{ WPDT_DEF( m_flNextTertiaryAttack )	},
+@@ -216,0 +219 @@
++{ CLDT_DEF( isdonator )	},
+--- a/engine/progdefs.h
++++ b/engine/progdefs.h
+@@ -111,0 +112 @@
++	int		cof_light_extra;	// Cry of Fear: its engine has 4 more bytes here
+@@ -217,0 +219 @@
++	int		cof_end_extra;	// Cry of Fear: and here
+--- a/ref/gl/gl_rmain.c
++++ b/ref/gl/gl_rmain.c
+@@ -333 +333 @@
+-		gldepthmax = 1.0f;
++		gldepthmax = 0.8f; // Cry of Fear draws its 3D sky in the range above
+--- a/ref/gl/gl_rsurf.c
++++ b/ref/gl/gl_rsurf.c
+@@ -203,0 +204 @@
++#define WARP_SIZE 128
+@@ -220 +221 @@
+-		m = SUBDIVIDE_SIZE * floor( m / SUBDIVIDE_SIZE + 0.5f );
++		m = WARP_SIZE * floor( m / WARP_SIZE + 0.5f ); // port: water in 128-unit squares, a quarter of the vertices
+--- a/wscript
++++ b/wscript
+@@ -149 +149 @@
+-	Subproject('3rdparty/freevgui',     lambda x: x.env.CLIENT and x.env.DEST_OS in ['win32', 'linux', 'darwin'] and x.env.DEST_CPU == 'x86'),
++	Subproject('3rdparty/freevgui',     lambda x: x.env.CLIENT and x.env.DEST_OS in ['win32', 'linux', 'darwin'] and x.env.DEST_CPU in ['x86', 'x86_64']),
+@@ -325,0 +326 @@
++		if os.environ.get('XASH_MSVC_ENV'): conf.env.NO_MSVC_DETECT = 1 # xbox-cof: use the compiler already in PATH, INCLUDE and LIB
+@@ -352 +353 @@
+-	if conf.env.DEST_CPU == 'amd64':
++	if conf.env.DEST_CPU == 'amd64' or conf.env.NO_MSVC_DETECT:

@@ -1,0 +1,51 @@
+{
+ "hl": {
+  "skip": [],
+  "add": [
+   "port/str64.cpp",
+   "port/nosteam.cpp"
+  ],
+  "defines": [
+   "AS_MAX_PORTABILITY"
+  ],
+  "includes": [],
+  "def": "src/dlls/hl.def",
+  "libs": [
+   "user32.lib"
+  ]
+ },
+ "client": {
+  "skip": [
+   "cl_dll/rc_crash",
+   "cl_dll/rc_prof",
+   "cl_dll/rc_discord",
+   "cl_dll/MP3FileInfo",
+   "external/discord-rpc/src/discord_rpc",
+   "external/discord-rpc/src/rpc_connection",
+   "external/discord-rpc/src/serialization",
+   "external/discord-rpc/src/connection_win",
+   "external/discord-rpc/src/discord_register_win"
+  ],
+  "add": [
+   "port/client_shims.cpp", "port/client_files.cpp",
+   "port/sound.cpp",
+   "port/mp3info.cpp"
+  ],
+  "defines": [],
+  "includes": [
+   "port/include",
+   "third_party/rapidjson/include"
+  ],
+  "libs": [
+   "user32.lib",
+   "gdi32.lib",
+   "opengl32.lib",
+   "winmm.lib",
+   "wsock32.lib",
+   "advapi32.lib",
+   "shell32.lib",
+   "ole32.lib",
+   "WORK/build/xash/3rdparty/freevgui/vgui.lib"
+  ]
+ }
+}
